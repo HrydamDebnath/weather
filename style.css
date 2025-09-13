@@ -1,0 +1,187 @@
+
+body {
+  background: rgb(51, 68, 79);
+  position: relative;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  height:100vh;
+  width:100vw;
+   
+}
+.real{
+    margin-top: 0px;;
+}
+body::before {
+  content: "";
+  position: fixed; /* So it stays fixed during scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://t3.ftcdn.net/jpg/15/66/02/10/360_F_1566021075_DAFinFA5Kobv1CoXQYHMzcgW5fzhO5C8.jpg') no-repeat center center/cover;
+  filter: blur(8px);
+  opacity: 0.6; /* So it’s not too overpowering */
+  z-index: -1; /* Send behind the main content */
+  transition: 3s;
+
+}
+
+.card{
+    width:420px;
+    height:auto;
+    background:linear-gradient(135deg,#00feba,#5b548a);
+    color:white;
+    text-align: center;
+    padding:20px 10px;
+    border-radius: 20px;
+    margin: auto;
+    padding:5px;
+    padding-top:-10px;
+    padding-bottom: 10px;
+       
+    overflow-y:auto;
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+}
+.card::-webkit-scrollbar {
+    display: none; 
+}
+
+.card::-webkit-scrollbar {
+    display: none;
+    
+}
+.search{
+    margin-top: 10px;
+    
+
+}
+.search input{
+    border-right: 50%;
+    text-align: center;
+    width:250px;
+    height:30px;
+    border-bottom:black;
+    flex: 1;
+    border:1px solid black;
+    outline:none;
+    padding:10px;
+    border-radius: 15px ;
+    margin-top:-5px;
+  
+}
+.search button{
+    border-radius: 20%;
+    height:45px;
+    width:45px;
+    
+    
+    
+    
+   
+   
+    
+
+}
+.search button imag{
+    background: #00feba;
+    margin-top:10px;
+    width:9px;
+    margin: auto;
+}
+.weather-icon{
+    margin:auto;
+   margin-top: 3px;
+   border-radius: 20%;
+   width:200px;
+   
+}
+.temp{
+    text-align: center;
+    color:aliceblue;
+    margin-top:10px;
+    font-size: 35px;
+  
+}
+.city{
+    text-align:center;
+     color:aliceblue;
+      font-size: 40px;
+      margin-top: -10px;
+  
+}
+.details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40px 30px 0 30px; /* Adjust spacing */
+}
+
+.col, .col2 {
+  text-align: center;
+}
+
+.humidity, .wind {
+  font-size: 15px;
+  color: white;
+  margin-top: 5px;
+}
+.one, .two {
+  font-size: 15px;
+  color: white;
+  margin-top: 5px;
+}
+
+.img, .img2 {
+  width: 50px;
+  height: 40px;
+}
+
+.extras {
+  display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin: 20px 15px;
+}
+
+.extra {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 10px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.extra:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.extra .icon {
+  width: 35px;
+  height: 35px;
+  margin-bottom: 8px;
+}
+
+.extra div {
+  margin: 3px 0;
+}
+
+.realfeel, .sunrise, .sunset, .precip, .airquality, .uvindex, .visibility {
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.label {
+  font-size: 13px;
+  color: #f0f0f0;
+}
+.real {
+    display: none;
+
+    
+}
+
+
+

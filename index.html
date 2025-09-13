@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            WEATHER APP
+        </title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+      
+        <div class="card">
+            <div class="search">
+                <input type="text" placeholder="enter the city name" spellcheck="false">
+                <button> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMaBJh6AJ2GKlXFVatcwO68Kn5uE7RV-memw&s" width="20"></button>
+            </div>
+            <div class="real">
+            <div class="weather">
+                <img src="https://cdn-icons-png.flaticon.com/512/2983/2983922.png" class="weather-icon">
+                <h1 class="temp">22°C</h1>
+                <h2 class="city">New york</h2>
+                
+           </div>
+           <div class="details">
+           <div class="col">
+            <img src="https://cdn-icons-png.flaticon.com/512/5664/5664982.png" class="img">
+                <div class="humidity">50%</div>
+                <div class="one">Humidity</div>
+             </div>
+             <div class="col2">
+            <img src="https://static.vecteezy.com/system/resources/previews/022/782/496/non_2x/wind-speed-icon-wind-clouds-icon-weather-forecast-pictogram-wind-icon-wind-blowing-windy-weather-air-icons-doodle-wind-winds-and-clouds-weather-symbol-free-vector.jpg" class="img2">
+                <div class="wind">240kh</div>
+                <div class="two">Wind Speed</div>
+                </div>
+           </div>
+
+           <div class="extras">
+  <div class="extra">
+    <img src="https://cdn-icons-png.flaticon.com/512/1116/1116453.png" class="icon">
+    <div class="realfeel">--°C</div>
+    <div class="label">Real Feel</div>
+  </div>
+  <div class="extra">
+    <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" class="icon">
+    <div class="sunrise">--:--</div>
+    <div class="label">Sunrise</div>
+  </div>
+  <div class="extra">
+    <img src="https://cdn-icons-png.flaticon.com/512/3076/3076129.png" class="icon">
+    <div class="sunset">--:--</div>
+    <div class="label">Sunset</div>
+  </div>
+  <div class="extra">
+    <img src="https://cdn-icons-png.flaticon.com/512/1163/1163657.png" class="icon">
+    <div class="precip">-- mm</div>
+    <div class="label">Precipitation</div>
+  </div>
+  <div class="extra">
+    <img src="https://cdn-icons-png.flaticon.com/512/414/414974.png" class="icon">
+    <div class="airquality">--</div>
+    <div class="label">Air Quality</div>
+  </div>
+
+
+
+<div class="extra">
+  <img src="https://cdn-icons-png.flaticon.com/512/861/861059.png" class="icon"> <!-- visibility icon -->
+  <div class="visibility">-- km</div>
+  <div class="label">Visibility</div>
+</div>
+
+</div>
+</div>
+
+
+
+
+           <script>
+            const apikey="073e387ac24fbe91bced388e27a7d478";
+            const apiurl="https://api.openweathermap.org/data/2.5/weather?&units=metric&q=";
+            const searchBox=document.querySelector(".search input");
+            const searchBth=document.querySelector(".search button");
+            const weatherIcon=document.querySelector(".weather-icon");
+
+
+            async function checkweather(city){
+                const response=await fetch(apiurl + city+ `&appid=${apikey}`);
+                var data =await response.json();
+                console.log(data);
+
+                document.querySelector(".city").innerHTML = data.name;
+document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+
+// Real Feel
+    document.querySelector(".realfeel").innerHTML = Math.round(data.main.feels_like) + "°C";
+
+    // Sunrise & Sunset (convert from UNIX timestamp to readable time)
+    let sunriseTime = new Date(data.sys.sunrise * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    let sunsetTime = new Date(data.sys.sunset * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    document.querySelector(".sunrise").innerHTML = sunriseTime;
+    document.querySelector(".sunset").innerHTML = sunsetTime;
+
+    // Precipitation (if available)
+    let precipitation = (data.rain && data.rain["1h"]) ? data.rain["1h"] : 0;
+    document.querySelector(".precip").innerHTML = precipitation + " mm";
+
+    // Air Quality (need separate API call)
+    const lat = data.coord.lat;
+    const lon = data.coord.lon;
+    const aqResponse = await fetch(`http://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${apikey}`);
+    const aqData = await aqResponse.json();
+    let aqi = aqData.list[0].main.aqi; // 1-5 scale
+    let aqiText = ["Good 🌱","Fair 🙂","Moderate 😐","Poor 😷","Very Poor 💀"];
+    document.querySelector(".airquality").innerHTML = aqiText[aqi-1];
+
+    document.querySelector(".visibility").innerHTML = (data.visibility / 1000) + " km";  // visibility is in meters, convert to km
+
+
+
+
+
+                if (data.weather[0].main == "Clouds") {
+    weatherIcon.src = "https://i.pinimg.com/474x/8c/24/fb/8c24fbe706978ac0387178261de18e7c.jpg";
+}
+else if (data.weather[0].main == "Clear") {
+    weatherIcon.src = "https://www.dovora.com/resources/weather-icons/showcase/modern_showcase/day_clear.png";
+}
+else if (data.weather[0].main == "Rain" || data.weather[0].main == "Thunderstorm") {
+    weatherIcon.src = "https://c8.alamy.com/comp/2SHW24H/cartoon-weather-forecast-light-rain-rainstorm-3d-rendering-3d-illustration-2SHW24H.jpg";
+}
+else if (data.weather[0].main == "Drizzle") {
+    weatherIcon.src = "https://www.dovora.com/resources/weather-icons/showcase/modern_showcase/day_snow_thunder.png";
+}
+else if (data.weather[0].main == "Mist" || data.weather[0].main == "Haze" || data.weather[0].main == "Fog" || data.weather[0].main == "Smoke") {
+    weatherIcon.src = "https://www.dovora.com/resources/weather-icons/showcase/modern_showcase/mist.png";
+}
+else if (data.weather[0].main == "Snow") {
+    weatherIcon.src = "https://www.dovora.com/resources/weather-icons/showcase/modern_showcase/day_snow.png";
+}
+
+
+ document.querySelector(".real").style.display="block";
+
+
+
+            }
+            searchBth.addEventListener("click",()=>{
+            checkweather(searchBox.value);
+            document.querySelector(".real").style.display="block";
+
+            })
+           </script>
+            </body>
+            
+    
+</html>
